@@ -42,7 +42,8 @@ knife vsphere vm clone \
   --template 'tmpl_centos7_x64' 
   --dest-folder 'Vms/Linux/Testing' \
   --resource-pool 'Cluster-Name/Normal' \
-  --ccpu 1 --cram 1 \
+  --ccpu 1 \
+  --cram 1 \
   --start --distro chef-full -VV \
   --ssh-user 'chef' \
   --ssh-password **** \
