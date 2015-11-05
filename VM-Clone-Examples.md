@@ -8,28 +8,45 @@ Using Linux (vs Windows), features like `--datastore` and `--linked-clone` appea
 
 #### Simple clone
 ``` bash
-knife vsphere vm clone --random-vmname --folder 'Templates/Linux' \
---template 'tmpl_centos7_x64' --dest-folder 'Vms/Linux/Testing' \
---resource-pool 'Cluster-Name/Normal' --ccpu 1 --cram 1 \
---cspec 'cust_centos7_x64'
+knife vsphere vm clone \
+  --random-vmname \
+  --folder 'Templates/Linux' \
+  --template 'tmpl_centos7_x64' 
+  --dest-folder 'Vms/Linux/Testing' \
+  --resource-pool 'Cluster-Name/Normal' \
+  --ccpu 1 \
+  --cram 1 \
+  --cspec 'cust_centos7_x64'
 ```
 
 #### Clone with datastore / linked clone
 ``` bash
-knife vsphere vm clone --random-vmname --folder 'Templates/Linux' \
---template 'tmpl_centos7_x64' --dest-folder 'Vms/Linux/Testing' \
---resource-pool 'Cluster-Name/Normal' --ccpu 1 --cram 1 \
---datastore 'VM-Datastore-01' --linked-clone \
---cspec 'cust_centos7_x64'
+knife vsphere vm clone \
+  --random-vmname --folder 'Templates/Linux' \
+  --template 'tmpl_centos7_x64' \
+  --dest-folder 'Vms/Linux/Testing' \
+  --resource-pool 'Cluster-Name/Normal' \
+  --ccpu 1 \
+  --cram 1 \
+  --datastore 'VM-Datastore-01' \
+  --linked-clone \
+  --cspec 'cust_centos7_x64'
 ```
 
 #### Clone and Bootstrap into Chef
 ``` bash
-knife vsphere vm clone --random-vmname --folder 'Templates/Linux' \
---template 'tmpl_centos7_x64' --dest-folder 'Vms/Linux/Testing' \
---resource-pool 'Cluster-Name/Normal' --ccpu 1 --cram 1 \
---start --distro chef-full -VV --ssh-user 'chef' --ssh-password **** --environment 'Dev_Linux' \
---cspec 'cust_centos7_x64'
+knife vsphere vm clone \
+  --random-vmname \
+  --folder 'Templates/Linux' \
+  --template 'tmpl_centos7_x64' 
+  --dest-folder 'Vms/Linux/Testing' \
+  --resource-pool 'Cluster-Name/Normal' \
+  --ccpu 1 --cram 1 \
+  --start --distro chef-full -VV \
+  --ssh-user 'chef' \
+  --ssh-password **** \
+  --environment 'Dev_Linux' \
+  --cspec 'cust_centos7_x64'
 ```
 
 ***
