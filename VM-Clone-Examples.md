@@ -19,7 +19,7 @@ knife vsphere vm clone \
   --cspec 'cust_centos7_x64'
 ```
 
-#### Clone with datastore / linked clone
+#### Clone to specified datastore / linked clone
 ``` bash
 knife vsphere vm clone \
   --random-vmname \
@@ -34,7 +34,7 @@ knife vsphere vm clone \
   --cspec 'cust_centos7_x64'
 ```
 
-#### Clone and Bootstrap into Chef
+#### Clone VM and Bootstrap Chef Client
 ``` bash
 knife vsphere vm clone \
   --random-vmname \
