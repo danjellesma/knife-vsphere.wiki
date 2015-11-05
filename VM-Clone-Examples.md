@@ -22,7 +22,8 @@ knife vsphere vm clone \
 #### Clone with datastore / linked clone
 ``` bash
 knife vsphere vm clone \
-  --random-vmname --folder 'Templates/Linux' \
+  --random-vmname \
+  --folder 'Templates/Linux' \
   --template 'tmpl_centos7_x64' \
   --dest-folder 'Vms/Linux/Testing' \
   --resource-pool 'Cluster-Name/Normal' \
